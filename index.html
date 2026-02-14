@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sila | My Whole World</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+            color: #fff;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Ambient Glow --- */
+        .glow {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #2c0404 0%, #000 70%);
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        /* --- Luxury Gift Box --- */
+        #container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .gift-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #800000 0%, #4d0000 100%);
+            border: 1.5px solid #d4af37;
+            margin: 0 auto;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+            transition: 0.5s;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.4);
+        }
+
+        .ribbon-h {
+            position: absolute;
+            top: 50%; width: 100%; height: 15px;
+            background: #d4af37; transform: translateY(-50%);
+        }
+
+        .ribbon-v {
+            position: absolute;
+            left: 50%; height: 100%; width: 15px;
+            background: #d4af37; transform: translateX(-50%);
+        }
+
+        /* --- The Secret Content (Flower & Letter) --- */
+        #secret-content {
+            display: none;
+            opacity: 0;
+            transition: 2s;
+        }
+
+        /* --- Eternal CSS Rose --- */
+        .rose {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 40px;
+            animation: growRotate 6s linear infinite alternate;
+        }
+
+        .petal {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(139, 0, 0, 0.8);
+            border-radius: 50% 0 50% 50%;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transform-origin: center;
+        }
+
+        .petal:nth-child(1) { transform: rotate(0deg); }
+        .petal:nth-child(2) { transform: rotate(72deg); }
+        .petal:nth-child(3) { transform: rotate(144deg); }
+        .petal:nth-child(4) { transform: rotate(216deg); }
+        .petal:nth-child(5) { transform: rotate(288deg); }
+
+        @keyframes growRotate {
+            0% { transform: scale(0.9) rotate(0deg); }
+            100% { transform: scale(1.1) rotate(180deg); }
+        }
+
+        /* --- Letter Styling --- */
+        .letter {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 10px;
+            border: 0.5px solid rgba(212, 175, 55, 0.3);
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .letter h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #d4af37;
+            font-size: 2.2rem;
+            margin: 0 0 15px 0;
+        }
+
+        .letter p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+        }
+
+        .turkish-text {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #d4af37;
+            font-size: 1.1rem;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(212, 175, 55, 0.5);
+        }
+
+        .fade-out { opacity: 0; transform: scale(0.5); transition: 0.8s; }
+        .fade-in { opacity: 1 !important; display: block !important; }
+
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+
+    <div id="container">
+        <div id="gift-stage">
+            <div class="gift-box" onclick="revealSurprise()">
+                <div class="ribbon-h"></div>
+                <div class="ribbon-v"></div>
+            </div>
+            <p style="margin-top: 20px; letter-spacing: 3px; font-size: 0.7rem; color: #d4af37;">FOR SILA</p>
+        </div>
+
+        <div id="secret-content">
+            <div class="rose">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+            </div>
+
+            <div class="letter">
+                <h2>My Sila,</h2>
+                <p>
+                    I don't need a specific day to ask you to be mine, because you've owned my heart since the moment we met. 
+                    Distance is just a number; my love for you is infinite.
+                </p>
+                <span class="turkish-text">Seni her şeyden çok seviyorum.</span>
+                <div class="signature">Made with love by Catty</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function revealSurprise() {
+            const stage = document.getElementById('gift-stage');
+            const content = document.getElementById('secret-content');
+            
+            stage.classList.add('fade-out');
+            
+            setTimeout(() => {
+                stage.style.display = 'none';
+                content.classList.add('fade-in');
+                document.body.style.background = '#1a0202'; // Soft warm transition
+            }, 800);
+        }
+    </script>
+</body>
+</html>
